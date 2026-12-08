@@ -55,9 +55,10 @@ flowchart LR
 # Install from source via Cargo
 cargo install playship-doctor
 
+# Or install via Homebrew (macOS / Linux)
+brew install playship-app/tap/playship-doctor
+
 # Or download a prebuilt binary (macOS / Linux / Windows) from GitHub Releases
-# Homebrew tap (coming with release tap):
-# brew install playship-app/tap/playship-doctor
 ```
 
 ### 2. Run Your First Check
@@ -137,7 +138,7 @@ See [docs/ci-integration.md](./docs/ci-integration.md) for `diff` mode, GitLab C
 
 ## AI Coding Agents
 
-Using **Claude Code**, **Cursor**, or **Codex** to build Android or Flutter apps? Add this rule to your `CLAUDE.md` or `.cursorrules` so your agent runs an offline Google Play preflight check after every release build:
+Using **Claude Code**, **Cursor**, **Codex**, or **Gemini** to build Android or Flutter apps? This repository ships a ready-to-use Agent Skill at [`skills/playship-doctor/SKILL.md`](./skills/playship-doctor/SKILL.md) — or add the rule below to your `CLAUDE.md` / `.cursorrules` so your agent runs an offline Google Play preflight check after every release build:
 
 <details>
 <summary>Copy-pasteable <code>CLAUDE.md</code> / <code>.cursorrules</code> snippet</summary>

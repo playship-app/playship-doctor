@@ -55,9 +55,10 @@ flowchart LR
 # 通过 Cargo 从源码安装
 cargo install playship-doctor
 
+# 或通过 Homebrew 安装（macOS / Linux）
+brew install playship-app/tap/playship-doctor
+
 # 或直接从 GitHub Releases 下载 macOS / Linux / Windows 预编译单文件
-# Homebrew（Tap 发布后支持）：
-# brew install playship-app/tap/playship-doctor
 ```
 
 ### 2. 跑通第一次体检
@@ -138,7 +139,7 @@ playship-doctor check app-release.aab --strict --lang zh
 
 ## AI 编程助手集成
 
-如果你正在使用 **Claude Code**、**Cursor** 或 **Codex** 开发 Android / Flutter 应用，可以将下面这段规则加入 `CLAUDE.md` 或 `.cursorrules`，让 AI 每次打完 Release 包自动做一遍 Google Play 离线自检：
+如果你正在使用 **Claude Code**、**Cursor**、**Codex** 或 **Gemini** 开发 Android / Flutter 应用，本仓库已内置标准 Agent Skill（[`skills/playship-doctor/SKILL.md`](./skills/playship-doctor/SKILL.md)）可直接加载；也可以将下面这段规则加入 `CLAUDE.md` 或 `.cursorrules`，让 AI 每次打完 Release 包自动做一遍 Google Play 离线自检：
 
 <details>
 <summary>展开复制 <code>CLAUDE.md</code> / <code>.cursorrules</code> 规则片段</summary>
