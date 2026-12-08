@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="playship-doctor 终端体检输出示例（中文）">
+  <rect width="880" height="430" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <!-- Window title bar -->
+  <path d="M12 0 H868 A12 12 0 0 1 880 12 V36 H0 V12 A12 12 0 0 1 12 0 Z" fill="#161b22"/>
+  <line x1="0" y1="36" x2="880" y2="36" stroke="#21262d"/>
+  <circle cx="20" cy="18" r="5.5" fill="#ff5f56"/>
+  <circle cx="38" cy="18" r="5.5" fill="#ffbd2e"/>
+  <circle cx="56" cy="18" r="5.5" fill="#27c93f"/>
+  <text x="440" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#8b949e">playship-doctor — zsh</text>
+
+  <!-- Terminal body -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="12.5">
+    <text x="22" y="64" fill="#34d399">$</text>
+    <text x="38" y="64" fill="#e6edf3">playship-doctor check app/build/outputs/bundle/release/app-release.aab --lang zh</text>
+
+    <text x="22" y="92" font-weight="700" fill="#f0f6fc">playship-doctor v0.1.0 — 上架体检报告</text>
+    <text x="22" y="112" fill="#8b949e">  AAB app-release.aab · 13.16 MiB · com.example.app · 1.2.2 (65)</text>
+
+    <text x="22" y="142"><tspan fill="#34d399" font-weight="700">  [PASS]</tspan><tspan fill="#f0f6fc" font-weight="700"> 归档与 Manifest 完整性</tspan><tspan fill="#8b949e"> (archive.valid)</tspan></text>
+    <text x="22" y="160" fill="#c9d1d9">         有效的 AAB 归档（13.16 MiB），AndroidManifest.xml 解析正常。</text>
+
+    <text x="22" y="184"><tspan fill="#34d399" font-weight="700">  [PASS]</tspan><tspan fill="#f0f6fc" font-weight="700"> 正式签名校验</tspan><tspan fill="#8b949e"> (signing.present)</tspan></text>
+    <text x="22" y="202" fill="#c9d1d9">         产物已签名（META-INF/UPLOAD.RSA）。</text>
+
+    <text x="22" y="226"><tspan fill="#34d399" font-weight="700">  [PASS]</tspan><tspan fill="#f0f6fc" font-weight="700"> Target API 政策达标</tspan><tspan fill="#8b949e"> (policy.target_sdk)</tspan></text>
+    <text x="22" y="244" fill="#c9d1d9">         targetSdkVersion = 36（满足要求 &gt;= 35）。</text>
+
+    <text x="22" y="268"><tspan fill="#f85149" font-weight="700">  [FAIL]</tspan><tspan fill="#f0f6fc" font-weight="700"> 16 KB 内存页对齐</tspan><tspan fill="#8b949e"> (native.page_size_16kb)</tspan></text>
+    <text x="22" y="286" fill="#c9d1d9">         发现 1 个 64 位原生库的 PT_LOAD 段未达到 16 KB（0x4000）对齐，将触发 Google Play 拒审。</text>
+    <text x="22" y="304" fill="#8b949e">         • base/lib/arm64-v8a/liblegacy_sdk.so</text>
+    <text x="22" y="322" fill="#58a6ff">         ↳ 请升级至 AGP &gt;= 8.5.1 与 NDK &gt;= r28（或添加 -Wl,-z,max-page-size=16384）。</text>
+
+    <text x="22" y="346"><tspan fill="#d29922" font-weight="700">  [WARN]</tspan><tspan fill="#f0f6fc" font-weight="700"> Google Play 受限权限</tspan><tspan fill="#8b949e"> (permissions.restricted)</tspan></text>
+    <text x="22" y="364" fill="#8b949e">         • android.permission.SCHEDULE_EXACT_ALARM</text>
+    <text x="22" y="382" fill="#58a6ff">         ↳ &lt;uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" /&gt;</text>
+
+    <text x="22" y="410" font-weight="700" fill="#f85149">检查汇总：1 项错误，1 项警告，0 项提示，4 项通过</text>
+  </g>
+</svg>

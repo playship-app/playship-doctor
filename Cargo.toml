@@ -1,0 +1,32 @@
+[package]
+name = "playship-doctor"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["PlayShip Contributors"]
+license = "MIT OR Apache-2.0"
+description = "Zero-dependency, 100% offline Google Play pre-release CLI doctor for .aab and .apk artifacts."
+readme = "README.md"
+keywords = ["android", "google-play", "aab", "apk", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "playship-doctor"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "env"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+toml = "0.8"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = "symbols"
+lto = "thin"
+codegen-units = 1
+opt-level = "s"

@@ -1,0 +1,91 @@
+name: "PlayShip Doctor"
+description: "Zero-dependency, 100% offline Google Play pre-release doctor for .aab and .apk artifacts."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  artifact:
+    description: "Path to the .aab or .apk artifact to inspect."
+    required: true
+  before:
+    description: "Optional path to a previous .aab/.apk artifact to run `diff` mode."
+    required: false
+    default: ""
+  config:
+    description: "Optional path to .playship-doctor.toml."
+    required: false
+    default: ""
+  lang:
+    description: "Output language: en or zh."
+    required: false
+    default: "en"
+  strict:
+    description: "Fail the workflow if any warning is found (exit code 2)."
+    required: false
+    default: "false"
+  version:
+    description: "Release tag to download (e.g., v0.1.0 or latest)."
+    required: false
+    default: "latest"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install playship-doctor
+      shell: bash
+      env:
+        DOCTOR_VERSION: ${{ inputs.version }}
+        ACTION_REPO: ${{ github.action_repository }}
+      run: |
+        set -euo pipefail
+        OS="$(uname -s)"
+        ARCH="$(uname -m)"
+        case "${OS}-${ARCH}" in
+          Linux-x86_64)   TARGET="x86_64-unknown-linux-musl"; EXT="tar.gz" ;;
+          Linux-aarch64)  TARGET="aarch64-unknown-linux-musl"; EXT="tar.gz" ;;
+          Darwin-arm64)   TARGET="aarch64-apple-darwin"; EXT="tar.gz" ;;
+          Darwin-x86_64)  TARGET="x86_64-apple-darwin"; EXT="tar.gz" ;;
+          *)
+            echo "::error::Unsupported runner platform: ${OS}-${ARCH}"
+            exit 3
+            ;;
+        esac
+
+        REPO="${ACTION_REPO:-playship-app/playship-doctor}"
+        ASSET="playship-doctor-${TARGET}.${EXT}"
+        if [ "${DOCTOR_VERSION}" = "latest" ]; then
+          URL="https://github.com/${REPO}/releases/latest/download/${ASSET}"
+        else
+          URL="https://github.com/${REPO}/releases/download/${DOCTOR_VERSION}/${ASSET}"
+        fi
+
+        TMP_DIR="$(mktemp -d)"
+        curl -fsSL "${URL}" -o "${TMP_DIR}/${ASSET}"
+        tar -xzf "${TMP_DIR}/${ASSET}" -C "${TMP_DIR}"
+        install -m 0755 "${TMP_DIR}/playship-doctor" "${RUNNER_TEMP}/playship-doctor"
+        echo "${RUNNER_TEMP}" >> "${GITHUB_PATH}"
+
+    - name: Run playship-doctor
+      shell: bash
+      env:
+        INPUT_ARTIFACT: ${{ inputs.artifact }}
+        INPUT_BEFORE: ${{ inputs.before }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_STRICT: ${{ inputs.strict }}
+      run: |
+        set -euo pipefail
+        ARGS=(--format github --lang "${INPUT_LANG}")
+        if [ -n "${INPUT_CONFIG}" ]; then
+          ARGS+=(--config "${INPUT_CONFIG}")
+        fi
+        if [ "${INPUT_STRICT}" = "true" ]; then
+          ARGS+=(--strict)
+        fi
+
+        if [ -n "${INPUT_BEFORE}" ]; then
+          playship-doctor diff "${INPUT_BEFORE}" "${INPUT_ARTIFACT}" "${ARGS[@]}"
+        else
+          playship-doctor check "${INPUT_ARTIFACT}" "${ARGS[@]}"
+        fi
