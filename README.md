@@ -201,7 +201,7 @@ max_delta_mb = 10.0
 
 `playship-doctor` is open-source and maintained by the **PlayShip** team. It covers local and CI preflight checks completely offline.
 
-When you want a native macOS / Windows desktop workbench for the rest of your Google Play release workflow, **PlayShip Desktop** builds on the exact same configuration schema:
+When you want a native macOS / Windows desktop workbench for the rest of your Google Play release workflow, [**PlayShip Desktop**](https://github.com/playship-app/playship) builds on the exact same configuration schema:
 
 | Capability | `playship-doctor` (Open Source CLI) | PlayShip Desktop Workbench |
 | :--- | :---: | :---: |
