@@ -202,7 +202,7 @@ max_delta_mb = 10.0
 
 `playship-doctor` 由 **PlayShip** 团队开源维护，专注解决本地与 CI 的纯离线发版体检。
 
-如果你希望在发版、定价和商店运营环节同样摆脱繁琐的网页后台，[**PlayShip 桌面工作台**](https://github.com/playship-app/playship)（首发支持 macOS Apple Silicon & Intel）与本工具共享同一套项目配置规范：
+如果你希望在发版、定价和商店运营环节同样摆脱繁琐的网页后台，[**PlayShip 桌面工作台**](https://playship.kardlab.site)（[GitHub Releases](https://github.com/playship-app/playship)，首发支持 macOS Apple Silicon & Intel）与本工具共享同一套项目配置规范：
 
 | 核心能力 | `playship-doctor`（开源 CLI） | PlayShip 桌面工作台 |
 | :--- | :---: | :---: |
